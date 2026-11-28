@@ -1,0 +1,61 @@
+{
+ "summary": "JPL DE421 efemerisiyle 1900–2050 arasında 601 tarihte karşılaştırıldı (güneş merkezli geometrik konumlar). Gezegenlerde en büyük açısal sapma 28 yay saniyesi (Merkür 28″, Venüs 7″, Dünya 2″, Mars 6″, Jüpiter 12″, Satürn 20″, Uranüs 19″, Neptün 20″); Ay'da 4″ ve 15 km. Dev gezegenler için DE421 sistem ağırlık merkezi kullanıldı. 2050–2100 arası DE421 kapsamı dışındadır; bu aralıkta kütüphanenin belirttiği ±1′ sınırı geçerlidir.",
+ "rows": {
+  "Mercury": {
+   "maxArcsec": 28.4,
+   "meanArcsec": 7.1,
+   "maxKm": 3357,
+   "name": "Merkür"
+  },
+  "Venus": {
+   "maxArcsec": 7.0,
+   "meanArcsec": 2.6,
+   "maxKm": 1518,
+   "name": "Venüs"
+  },
+  "Earth": {
+   "maxArcsec": 2.1,
+   "meanArcsec": 0.8,
+   "maxKm": 2076,
+   "name": "Dünya"
+  },
+  "Mars": {
+   "maxArcsec": 5.6,
+   "meanArcsec": 1.6,
+   "maxKm": 5851,
+   "name": "Mars"
+  },
+  "Jupiter": {
+   "maxArcsec": 11.8,
+   "meanArcsec": 4.3,
+   "maxKm": 37900,
+   "name": "Jüpiter"
+  },
+  "Saturn": {
+   "maxArcsec": 20.5,
+   "meanArcsec": 9.4,
+   "maxKm": 79351,
+   "name": "Satürn"
+  },
+  "Uranus": {
+   "maxArcsec": 18.7,
+   "meanArcsec": 7.3,
+   "maxKm": 132490,
+   "name": "Uranüs"
+  },
+  "Neptune": {
+   "maxArcsec": 19.8,
+   "meanArcsec": 10.9,
+   "maxKm": 181054,
+   "name": "Neptün"
+  },
+  "Moon": {
+   "maxArcsec": 3.5,
+   "meanArcsec": 1.0,
+   "maxKm": 15,
+   "name": "Ay (yer merkezli)"
+  }
+ },
+ "range": "1900-01-01/2050-01-01",
+ "samples": 601
+}

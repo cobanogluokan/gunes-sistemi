@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Güneş Sistemi 3B</title>
+<meta name="description" content="Güneş Sistemi'nin sekiz gezegenini, yörüngelerini ve doğal uydularını üç boyutlu keşfetmeye yarayan etkileşimli uygulama.">
+<meta name="theme-color" content="#03050b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl" aria-label="Güneş Sistemi'nin üç boyutlu görünümü" role="img" tabindex="0"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Güneş Sistemi</h1>
+      <nav id="crumbs" aria-label="Gezinme yolu"></nav>
+    </div>
+    <div class="tools" role="toolbar" aria-label="Görünüm araçları">
+      <button id="btnBack" class="btn icon" title="Bir üst seviyeye dön (Esc)" aria-label="Bir üst seviyeye dön"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button id="btnHome" class="btn" title="Genel görünüme dön (H)" aria-label="Sisteme dön"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/></svg><span class="t">Sisteme dön</span></button>
+      <button id="btnList" class="btn" aria-expanded="false" aria-controls="listpanel" title="Gök cisimleri ve yörüngeler listesi (L)" aria-label="Liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span class="t">Liste</span></button>
+      <button id="btnView" class="btn" aria-expanded="false" aria-controls="viewmenu" aria-label="Görünüm seçenekleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg><span class="t">Görünüm</span></button>
+      <button id="btnSources" class="btn" aria-label="Kaynaklar ve yöntem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5zM4 19a2 2 0 012-2h13"/></svg><span class="t">Kaynaklar</span></button>
+      <button id="btnHelp" class="btn icon" aria-label="Kısayollar ve yardım" title="Kısayollar (?)">?</button>
+    </div>
+  </header>
+
+  <nav id="planetbar" aria-label="Gök cismi seçici"></nav>
+
+  <div id="timebar" role="group" aria-label="Zaman kontrolleri">
+    <div class="tb-row">
+      <div class="tb-ctl">
+      <button id="tBack" class="btn icon" aria-label="Zamanı geri akıt" title="Geri akış"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button>
+      <button id="tPlay" class="btn icon play" aria-label="Duraklat" title="Oynat / duraklat (Boşluk)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
+      <button id="tFwd" class="btn icon" aria-label="Zamanı ileri akıt" title="İleri akış"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l7 6-7 6zM4 6l7 6-7 6z"/></svg></button>
+      <label class="speed"><span class="sr">Hız</span>
+        <select id="tSpeed" aria-label="Simülasyon hızı">
+          <option value="1">Gerçek zaman</option>
+          <option value="60">1 dakika/sn</option>
+          <option value="3600">1 saat/sn</option>
+          <option value="86400">1 gün/sn</option>
+          <option value="604800">1 hafta/sn</option>
+          <option value="2629800">1 ay/sn</option>
+          <option value="31557600">1 yıl/sn</option>
+        </select>
+      </label>
+      </div>
+      <div class="tb-date">
+      <button id="tDate" class="date" aria-haspopup="dialog" title="Tarih seç"><span id="tDateText">—</span> <span class="utc">UTC</span></button>
+      <button id="tNow" class="btn" title="Bugüne dön (T)">Bugün</button>
+      </div>
+    </div>
+    <div id="datepop" class="popover" role="dialog" aria-label="Tarih seçimi" hidden>
+      <label for="tInput">Simülasyon tarihi (UTC)</label>
+      <input id="tInput" type="datetime-local" step="1" min="1900-01-01T00:00:00" max="2100-12-31T23:59:59">
+      <p class="note">Geçerli aralık: 1 Ocak 1900 – 31 Aralık 2100 (UTC).</p>
+      <div class="row"><button id="tApply" class="btn primary">Uygula</button><button id="tCancel" class="btn">Vazgeç</button></div>
+    </div>
+  </div>
+
+  <aside id="panel" aria-labelledby="pTitle" hidden>
+    <div class="p-handle" aria-hidden="true"></div>
+    <div class="p-head">
+      <div><p id="pKind" class="kicker"></p><h2 id="pTitle" tabindex="-1"></h2></div>
+      <button id="pClose" class="btn icon" aria-label="Paneli kapat (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="pBody" class="p-body"></div>
+  </aside>
+
+  <div id="viewmenu" class="popover menu" role="dialog" aria-label="Görünüm seçenekleri" hidden></div>
+
+  <section id="listpanel" class="drawer" aria-label="Gök cisimleri ve yörüngeler" hidden>
+    <div class="d-head"><h2>Gök cisimleri ve yörüngeler</h2><button id="lClose" class="btn icon" aria-label="Listeyi kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="listBody"></div>
+  </section>
+
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="m-card">
+      <div class="m-head"><h2 id="mTitle"></h2><button id="mClose" class="btn icon" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div id="mBody" class="m-body"></div>
+    </div>
+  </div>
+
+  <div id="hint" role="status" aria-live="polite" hidden></div>
+  <div id="tooltip" aria-hidden="true" hidden></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <div id="loading" role="status" aria-live="polite">
+    <div class="ld-ring" aria-hidden="true"></div>
+    <p id="ldText">Gök cisimleri hazırlanıyor…</p>
+  </div>
+  <div id="fallback" hidden>
+    <h2>3B görüntüleme başlatılamadı</h2>
+    <p>Tarayıcınız WebGL 2'yi desteklemiyor ya da grafik hızlandırma kapalı. Gök cisimleri listesi ve bilgi panelleri kullanılabilir durumda.</p>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+<script type="module" src="muzik.js"></script>
+</body>
+</html>
