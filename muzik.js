@@ -253,6 +253,15 @@ const Music = {
   play() {
     if (!this.ensure()) { this.say('Bu tarayıcı Web Audio desteklemiyor'); return; }
     this.on = true; this.save(true);
+    // iPhone: sessiz anahtarı açıkken de çalsın (medya oturumu); eski iOS için sessiz <audio> döngüsü
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* desteklenmiyor */ }
+    if (!this.silent) {
+      try {
+        const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');
+        a.loop = true; a.setAttribute('playsinline', ''); a.volume = 0.01; this.silent = a;
+      } catch (e) { /* yok */ }
+    }
+    if (this.silent) { const q = this.silent.play(); if (q && q.catch) q.catch(() => {}); }
     const p = this.ctx.resume(); if (p && p.catch) p.catch(() => {});
     this.watch(true);
     this.eng.fade(VOLUME, this.ctx.currentTime, 5);
@@ -311,14 +320,18 @@ function setupUI() {
   // ilk etkileşimde (tercih açıksa) müziği başlat
   let unlocked = false;
   b.addEventListener('click', (e) => { e.stopPropagation(); unlocked = true; Music.toggle(); });
+  // Safari sesi yalnızca dokunuş bitişinde/tıklamada açar; bu yüzden ses gerçekten başlayana kadar
+  // sonraki her etkileşimde yeniden denenir
+  const EVS = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   const unlock = (e) => {
-    if (unlocked) return;
     if (e.target && e.target.closest && e.target.closest('#btnMusic')) return; // düğme kendi işini yapar
     if (e.type === 'keydown' && (e.key === 'm' || e.key === 'M')) return;
+    if (Music.ctx && Music.ctx.state === 'running') { for (const ev of EVS) window.removeEventListener(ev, unlock, true); return; }
+    if (unlocked && !Music.on) return;          // kullanıcı kapattıysa zorlama
     unlocked = true;
     if (Music.pref()) Music.play();
   };
-  for (const ev of ['pointerdown', 'keydown', 'touchend']) window.addEventListener(ev, unlock, { capture: true, passive: true });
+  for (const ev of EVS) window.addEventListener(ev, unlock, { capture: true, passive: true });
 
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'm' && e.key !== 'M') return;
