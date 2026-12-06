@@ -280,3 +280,91 @@ kbd{font:600 12px/1 var(--cond);border:1px solid var(--line);border-bottom-width
   #btnMissions{display:none}
   #planetbar .pb-missions{order:-1;margin-top:0;border-top:0;border-right:1px solid var(--line);border-radius:12px 0 0 12px}
 }
+
+/* ---------- öğrenci etkileşimleri, dil, tur, takip, sürpriz ---------- */
+#hint{bottom:calc(150px + var(--safe-b))}
+.btn.lang{gap:0;padding:0 4px;min-width:64px;font:600 13px/1 var(--cond);letter-spacing:.04em}
+.btn.lang span{padding:5px 6px;border-radius:8px;color:var(--dim)}
+.btn.lang span.on{color:#1a1206;background:var(--accent)}
+.fab{position:absolute;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);z-index:6;min-height:48px;padding:0 22px 0 16px;font-size:16px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 6px rgba(255,200,121,.12)}
+.fab svg{width:22px;height:22px}
+#storybar{position:absolute;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);z-index:7;width:min(600px,calc(100vw - 32px));background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#storybar .st-kick{margin:0 0 4px;font:600 12px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+#storybar .st-kick b{color:var(--ink);font-weight:600;text-transform:none}
+#storybar .st-text{margin:0 0 10px;font-size:15px;line-height:1.45;color:var(--ink)}
+#storybar .st-btns{display:flex;flex-wrap:wrap;gap:8px}
+#storybar .st-btns .btn{margin-top:0}
+#storybar .st-note{margin:8px 0 0;font-size:12px;color:var(--dim)}
+#storybar .dots{display:inline-flex;gap:4px}
+#storybar .dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+#storybar .dots i.on{background:var(--accent)}
+#storybar .st-stops{list-style:none;margin:0 0 10px;padding:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+#storybar .st-stops .chip{white-space:nowrap}
+#storybar .st-stops .chip.on{background:rgba(255,200,121,.18);border-color:rgba(255,200,121,.5)}
+#storybar .st-stops .chip b{color:var(--accent)}
+#chipbar{position:absolute;right:calc(18px + var(--safe-r));bottom:calc(20px + var(--safe-b));z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#chipbar .btn{margin:0;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.craft.follow i{width:12px;height:12px;margin:-6px 0 0 -6px;animation:craftPulse 1.6s ease-in-out infinite}
+@keyframes craftPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,179,92,.7)}50%{box-shadow:0 0 0 9px rgba(255,179,92,0)}}
+.whatcan{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(143,180,255,.08);border:1px solid rgba(143,180,255,.22)}
+.whatcan h3{margin:0 0 8px!important}
+.whatcan .do-row{display:flex;flex-wrap:wrap;gap:8px}
+.whatcan .btn.do{margin:0;min-height:40px}
+.whatcan .restore{margin-top:8px}
+.whatcan .explain{margin:8px 0 0}
+.guess{margin:10px 0 6px;padding:12px;border-radius:12px;background:rgba(255,200,121,.07);border:1px solid rgba(255,200,121,.22)}
+.guess .g-kick{margin:0 0 4px;font:600 12px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.guess .g-q{margin:0 0 10px;font-size:15px;line-height:1.4;color:var(--ink);font-weight:500}
+.guess .g-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g-opt{min-height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 14px/1.2 var(--font);cursor:pointer;padding:6px}
+.g-opt:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.g-opt:disabled{cursor:default;opacity:.55}
+.g-opt.right{opacity:1;background:rgba(143,227,176,.18);border-color:var(--ok);color:#dfffea}
+.g-opt.wrong{opacity:1;background:rgba(255,176,138,.15);border-color:var(--warn)}
+.g-res{margin-top:10px;font-size:14px;line-height:1.45;color:var(--ink)}
+.g-res b{color:var(--accent)}
+.g-note{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.g-act{margin-top:4px}
+.g-modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.g-modes .chip[aria-pressed=true]{background:rgba(255,200,121,.18);border-color:rgba(255,200,121,.5)}
+#surprise{position:absolute;right:calc(24px + var(--safe-r));top:calc(76px + var(--safe-t));z-index:12;width:360px;max-width:calc(100vw - 32px);opacity:0;transform:translateY(10px) scale(.98);transition:opacity .6s ease,transform .6s ease}
+#surprise.in{opacity:1;transform:none}
+#surprise .s-card{position:relative;background:linear-gradient(160deg,rgba(26,34,56,.96),rgba(12,16,28,.96));border:1px solid rgba(255,200,121,.35);border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 40px rgba(255,200,121,.12)}
+#surprise .s-photo{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#0b0f1a;display:flex;justify-content:center}
+#surprise .s-photo img{display:block;width:100%;height:auto;max-height:38vh;object-fit:contain}
+#surprise .s-date{margin:0 0 4px;font:600 13px/1.2 var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+#surprise h2{margin:0 0 8px;font-size:22px;line-height:1.2;color:var(--ink)}
+#surprise .s-msg{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+#surprise .s-x{position:absolute;right:8px;top:8px;z-index:2;background:rgba(0,0,0,.45)}
+@media (prefers-reduced-motion: reduce){#surprise{transition:none;transform:none}.craft.follow i{animation:none}}
+@media (max-width:760px){
+  #hint{bottom:calc(236px + var(--safe-b))}
+  .fab{bottom:calc(180px + var(--safe-b))}
+  #storybar{bottom:calc(176px + var(--safe-b));padding:10px 12px}
+  #storybar .st-text{font-size:14px}
+  #chipbar{right:calc(8px + var(--safe-r));bottom:calc(180px + var(--safe-b))}
+  .btn.lang{min-width:58px}
+  .brand h1{font-size:17px}
+  #surprise{left:calc(8px + var(--safe-l));right:calc(8px + var(--safe-r));top:calc(58px + var(--safe-t));width:auto}
+  #surprise .s-card{display:flex;gap:12px;align-items:flex-start;padding:10px}
+  #surprise .s-photo{flex:0 0 38%;margin:0}
+  #surprise .s-photo img{max-height:30vh}
+  #surprise.nophoto .s-text{padding-right:34px}
+  #surprise h2{font-size:17px;padding-right:30px}
+  #surprise .s-msg{font-size:14px;margin-bottom:10px}
+  .guess .g-opts{grid-template-columns:1fr}
+}
+.mcard .mfollow{margin:0 12px 12px}
+@media (max-width:760px){
+  .tools .btn.lang{width:auto;min-width:0;padding:0 3px}
+  .btn.lang span{padding:5px 5px}
+  .brand{min-width:0;flex:1 1 auto;overflow:hidden}
+  .brand h1{overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:480px){
+  .tools{gap:4px}
+  .tools .btn{width:40px}
+  /* dar telefonlarda başlık yalnızca ekran okuyucuya kalır; araç çubuğu üst üste binmez */
+  .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+#storybar .st-stops li{flex:0 0 auto}
