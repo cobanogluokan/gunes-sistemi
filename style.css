@@ -373,3 +373,5 @@ kbd{font:600 12px/1 var(--cond);border:1px solid var(--line);border-bottom-width
 #datepop{background:#0e1422}
 #datepop .row .btn{width:auto;min-width:96px;padding:0 18px;min-height:44px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
 #datepop .row .btn.primary{background:var(--accent);color:#1b1206;border-color:transparent}
+/* doğrudan tarih seçimi için görünmez tarih alanı (tarih yazısının altında; cihaz takvimi buna bağlanır) */
+.timebar .dayin,#timebar .dayin{position:absolute;left:50%;bottom:4px;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
